@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explain cron expressions in plain English and preview upcoming runs.">
+  <title>Cron Explainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Cron Explainer</h1>
+    <label for="expression">Cron expression</label>
+    <input id="expression" type="text" value="30 9 * * 1-5" spellcheck="false"
+      autocomplete="off" autocapitalize="off" aria-describedby="summary">
+    <dl id="fields" class="fields"></dl>
+    <p id="summary" class="summary" role="status"></p>
+
+    <section aria-labelledby="runs-title">
+      <h2 id="runs-title">Next runs <small id="zone"></small></h2>
+      <ol id="runs"></ol>
+    </section>
+
+    <section aria-labelledby="examples-title">
+      <h2 id="examples-title">Try an example</h2>
+      <div class="examples">
+        <button type="button" data-cron="*/5 * * * *">Every 5 minutes</button>
+        <button type="button" data-cron="0 9-17 * * mon-fri">Office hours</button>
+        <button type="button" data-cron="0 0 1,15 * *">Twice a month</button>
+        <button type="button" data-cron="0 12 13 * fri">13th or Friday</button>
+        <button type="button" data-cron="0 0 29 2 *">Leap day</button>
+        <button type="button" data-cron="@weekly">@weekly</button>
+      </div>
+    </section>
+  </main>
+  <script src="cron.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
